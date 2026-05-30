@@ -1,0 +1,72 @@
+{
+  "decision_card_profile_version": "0.3",
+  "profile_id": "policyholder-data-vault-contract-v0.1",
+  "title": "Policyholder Data Vault Contract Profile (InsurTech)",
+  "purpose": "Profile of the AI Procurement Decision Card v0.3 vault-contract surface, scoped to insurance-policyholder + insurance-claimant + insurance-applicant data categories. Names what tokenized / redacted / pseudonymized / cleartext access an AI insurance tool may have to which insurance-data category, under which consent_basis, with what retention envelope, and aligned to ACORD + GLBA + state DOI vendor-due-diligence expectations.",
+  "applies_to": [
+    "admitted-insurer",
+    "surplus-lines-insurer",
+    "reinsurer",
+    "managing-general-agent",
+    "third-party-administrator",
+    "ai-vendor"
+  ],
+  "data_category_taxonomy": [
+    {"code": "acord-identity",                "description": "Name, SSN, DOB, contact info as captured on ACORD forms",                                          "default_protection_level": "tokenized-or-pseudonymized"},
+    {"code": "acord-policy-detail",            "description": "Policy number, effective date, premium, limits, deductibles",                                       "default_protection_level": "tokenized"},
+    {"code": "acord-claim-detail",             "description": "Claim ID, date of loss, cause-of-loss, estimated loss amount",                                      "default_protection_level": "tokenized"},
+    {"code": "acord-property-detail",          "description": "Insured property address, construction class, occupancy, prior claims",                             "default_protection_level": "pseudonymized"},
+    {"code": "acord-auto-detail",              "description": "Vehicle VIN, garaging address, mileage, primary driver",                                            "default_protection_level": "pseudonymized"},
+    {"code": "acord-loss-run",                  "description": "Commercial-line loss history with carrier + claim summary",                                          "default_protection_level": "tokenized-with-summary-stats-cleartext"},
+    {"code": "credit-based-insurance-score",   "description": "FCRA-regulated credit-based insurance score from consumer reporting agency",                          "default_protection_level": "tokenized-with-band-cleartext"},
+    {"code": "telematics-driving-stream",      "description": "Telematics device or smartphone-app driving behavior stream",                                        "default_protection_level": "pseudonymized-with-aggregate-cleartext"},
+    {"code": "smart-home-sensor-stream",       "description": "Connected home sensor data (water leak, fire, security)",                                            "default_protection_level": "pseudonymized-with-aggregate-cleartext"},
+    {"code": "medical-record-summary-life-dis","description": "Medical record summary (life + disability underwriting); HIPAA Authorization-required",              "default_protection_level": "tokenized-with-summary-stats-cleartext"},
+    {"code": "wildfire-flood-risk-score",       "description": "Third-party catastrophe-risk score per property location",                                           "default_protection_level": "tokenized-with-band-cleartext"},
+    {"code": "property-imagery-aerial",         "description": "Aerial / satellite imagery of insured property",                                                    "default_protection_level": "pseudonymized"},
+    {"code": "claim-photo-video",                "description": "Photo/video evidence submitted with a claim",                                                       "default_protection_level": "pseudonymized-with-exif-stripped"},
+    {"code": "third-party-marketing-data",      "description": "Third-party marketing / demographic data feeds",                                                    "default_protection_level": "tokenized"},
+    {"code": "protected-class-data",            "description": "Race, ethnicity, sex, national-origin, religion, disability, sexual orientation, gender identity (CO SB 21-169-named classes)", "default_protection_level": "tokenized-and-not-as-model-input-by-default", "notes": "Default: NOT a model input. State-specific overrides permitted only with explicit decision-card-level approval + actuarial-soundness defense."}
+  ],
+  "consent_basis_taxonomy": [
+    {"code": "policy-application-signed",                "description": "Standard policy-application signature authorizing data use for underwriting + claims"},
+    {"code": "claim-submission-signed",                   "description": "Claim-submission signature authorizing data use for claim investigation"},
+    {"code": "glba-financial-privacy-notice-compliant",   "description": "GLBA initial + annual privacy notice with opt-out as required"},
+    {"code": "hipaa-authorization-life-disability",       "description": "HIPAA-compliant authorization for medical record summary use in life / disability underwriting"},
+    {"code": "telematics-opt-in-explicit",                "description": "Consumer explicit opt-in to telematics program"},
+    {"code": "smart-home-opt-in-explicit",                "description": "Consumer explicit opt-in to connected-home program"},
+    {"code": "judicial-order-or-subpoena",                "description": "Compelled disclosure"}
+  ],
+  "protection_level_definitions": {
+    "cleartext":                                "Raw value reaches the AI tool as-is",
+    "tokenized":                                "Stable token replaces raw value; only insurer-side vault can detokenize",
+    "tokenized-with-band-cleartext":            "Raw value tokenized but a coarse band (e.g. credit score 700-749, risk score Tier 3) reaches the AI tool",
+    "tokenized-with-summary-stats-cleartext":   "Raw value tokenized but summary statistics (count of prior claims, last claim year, total prior loss amount band) reach the AI tool",
+    "pseudonymized":                            "Identifiers replaced with synthetic equivalents; not reversible by AI tool",
+    "pseudonymized-with-exif-stripped":         "Pseudonymized + EXIF + geolocation + device-fingerprint metadata stripped from images",
+    "pseudonymized-with-aggregate-cleartext":   "Pseudonymized but aggregate-level features (average driving score, sensor uptime) reach the AI tool",
+    "tokenized-or-pseudonymized":               "Insurer chooses either, documented in the specific Decision Card",
+    "tokenized-and-not-as-model-input-by-default": "Tokenized for storage; default policy = NOT made available as a model input"
+  },
+  "retention_envelope_required_fields": [
+    "max_retention_window",
+    "deletion_trigger",
+    "right-to-be-forgotten-pathway",
+    "regulator-record-retention-floor"
+  ],
+  "vendor_due_diligence_required_artifacts": [
+    "vendor-soc2-type2",
+    "vendor-contract-with-audit-rights",
+    "vendor-bias-test-deliverable-cadence",
+    "vendor-data-residency-attestation",
+    "vendor-subprocessor-list-with-notice-window"
+  ],
+  "audit_stream_emission_conventions": {
+    "decision_card_published_event_kind": "policyholder_vault.decision_card_published",
+    "vault_contract_amended_event_kind":  "policyholder_vault.vault_contract_amended"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}

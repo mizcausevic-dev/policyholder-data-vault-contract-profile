@@ -1,0 +1,57 @@
+{
+  "decision_card_version": "0.3",
+  "decision_id": "COASTGUARD-DEC-2026-INSURTECH-0014",
+  "issued_at": "2026-08-01T15:00:00Z",
+  "buyer": {
+    "name": "Coastguard Insurance",
+    "url": "https://coastguard-insurance.example/",
+    "insurer_designation": "admitted-insurer-multi-state",
+    "buyer_role": "compliance-officer-+-procurement-+-chief-data-officer"
+  },
+  "subject": {
+    "ai_system": "VendorI ClaimsTriage v3.x",
+    "vendor": "VendorI Insurance AI, Inc.",
+    "ai_tool_card_url": "https://vendori.example/.well-known/ai-tool-cards/claimstriage-3.x.json",
+    "intended_use": "AI-assisted claims-triage scoring for personal-property-homeowners + renters claims"
+  },
+  "decision": {
+    "status": "approved-with-conditions",
+    "decision_date": "2026-08-01"
+  },
+  "vault_contract": {
+    "profile": "policyholder-data-vault-contract-v0.1",
+    "data_category_access": [
+      {"category": "acord-identity",                "protection_level": "tokenized",                                "consent_basis": "claim-submission-signed",                  "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "acord-claim-detail",            "protection_level": "tokenized",                                "consent_basis": "claim-submission-signed",                  "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "acord-property-detail",          "protection_level": "pseudonymized",                            "consent_basis": "claim-submission-signed",                  "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "acord-loss-run",                  "protection_level": "tokenized-with-summary-stats-cleartext",   "consent_basis": "claim-submission-signed",                  "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "wildfire-flood-risk-score",       "protection_level": "tokenized-with-band-cleartext",            "consent_basis": "glba-financial-privacy-notice-compliant", "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "claim-photo-video",                "protection_level": "pseudonymized-with-exif-stripped",         "consent_basis": "claim-submission-signed",                  "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}},
+      {"category": "protected-class-data",            "protection_level": "tokenized-and-not-as-model-input-by-default", "consent_basis": "policy-application-signed",            "retention_envelope": {"max_retention_window": "P90D",  "deletion_trigger": "claim-closed-plus-30d",  "right-to-be-forgotten-pathway": "https://coastguard-insurance.example/.well-known/right-to-be-forgotten/", "regulator-record-retention-floor": "state-doi-7-year-floor-applies-to-coastguard-not-vendor"}, "notes": "Per CO SB 21-169 policy: protected-class data is NEVER an input to VendorI ClaimsTriage v3.x. Used only for downstream bias-coverage measurement by Coastguard's Fair Insurance Committee."}
+    ],
+    "vendor_due_diligence_artifacts": {
+      "vendor-soc2-type2":                          "https://vendori.example/attestations/soc2-2026.pdf",
+      "vendor-contract-with-audit-rights":          "https://coastguard-insurance.example/contracts/vendori-master-agreement-2026.pdf",
+      "vendor-bias-test-deliverable-cadence":        "Quarterly per Coastguard Master Agreement §7.3",
+      "vendor-data-residency-attestation":            "US-only (no cross-border processing)",
+      "vendor-subprocessor-list-with-notice-window": "https://vendori.example/subprocessors/  with 30-day prior-notice clause"
+    }
+  },
+  "conditions": [
+    {"id": "quarterly-bias-coverage-bundle",          "type": "ongoing-governance",        "description": "Coastguard Fair Insurance Committee + Model Risk Officer review VendorI quarterly bias-coverage bundle (conforming to insurance-applicant-bias-coverage-v0.1)",                                         "owner": "Coastguard Fair Insurance Committee",                "active_from": "2026-09-01T00:00:00Z", "review_at": "ongoing"},
+    {"id": "annual-vendor-due-diligence-refresh",     "type": "ongoing-governance",        "description": "Coastguard Procurement + Compliance refresh VendorI vendor due-diligence package annually",                                                                                                              "owner": "Coastguard Procurement + Compliance",                 "active_from": "2026-09-01T00:00:00Z", "review_at": "2027-09-01T00:00:00Z"},
+    {"id": "subprocessor-change-notification",        "type": "vendor-commitment",          "description": "VendorI must notify Coastguard at least 30 days before adding any new subprocessor",                                                                                                                       "owner": "VendorI",                                              "active_from": "2026-08-01T00:00:00Z", "review_at": "ongoing"}
+  ],
+  "publishing": {
+    "decision_uri": "https://coastguard-insurance.example/.well-known/decisions/COASTGUARD-DEC-2026-INSURTECH-0014.json",
+    "audit_stream_event_kind": "policyholder_vault.decision_card_published",
+    "signed_by_key_uri": "https://coastguard-insurance.example/.well-known/keys/decision-signer.json#k-2026q3"
+  },
+  "history": [
+    {"state": "draft",                  "at": "2026-07-15T14:00:00Z"},
+    {"state": "compliance-review",      "at": "2026-07-22T16:00:00Z"},
+    {"state": "procurement-review",     "at": "2026-07-26T16:00:00Z"},
+    {"state": "fair-insurance-committee","at": "2026-07-29T16:00:00Z"},
+    {"state": "approved-with-conditions","at": "2026-08-01T15:00:00Z"}
+  ]
+}
